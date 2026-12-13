@@ -10,22 +10,16 @@ const MEMBERS = [
     id: "zenith-studio-wellness",
     name: "Zenith Studio Wellness",
     href: "https://zenith-studio-wellness.vercel.app/",
-    emoji: "🔔",
-    color: "#FF3DE2",
   },
   {
     id: "detroit-media-vault",
     name: "Detroit Media Vault",
     href: "https://detroit-media-vault.vercel.app/",
-    emoji: "📚",
-    color: "#FC7854",
   },
   {
     id: "easy-day-boxing-gym",
     name: "Easy Day Boxing Gym",
     href: "https://easy-day-boxing-gym.vercel.app/",
-    emoji: "🥊",
-    color: "#F5C518",
   },
 ];
 
@@ -86,19 +80,21 @@ const Tile = styled.a`
 `;
 
 const Icon = styled.span`
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 66px;
   height: 66px;
   margin-bottom: 6px;
   border-radius: 14px;
   border: 1px solid #8b5cf6;
-  background: ${({ $color }) => $color};
-  font-size: 30px;
-  line-height: 1;
   overflow: hidden;
   transition: transform 0.15s ease;
+
+  img {
+    display: block;
+    width: 66px;
+    height: 66px;
+    object-fit: cover;
+  }
 `;
 
 const Name = styled.span`
@@ -119,8 +115,8 @@ export default function BlockMembers({ current }) {
       <Row aria-label="Block Members">
         {members.map((member) => (
           <Tile key={member.id} href={member.href}>
-            <Icon $color={member.color} aria-hidden="true">
-              {member.emoji}
+            <Icon aria-hidden="true">
+              <img src={`/block-members/${member.id}.jpg`} alt="" />
             </Icon>
             <Name>{member.name}</Name>
           </Tile>
