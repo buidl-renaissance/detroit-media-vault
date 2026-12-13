@@ -1,6 +1,7 @@
 "use client";
 
 import styled, { createGlobalStyle } from "styled-components";
+import BlockMembers from "./BlockMembers";
 
 const FACEBOOK =
   "https://www.facebook.com/p/Detroit-Media-Vault-61590740638650/";
@@ -389,8 +390,14 @@ const PostBody = styled.p`
 
 const Footer = styled.footer`
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 28px;
+  padding: 36px 28px 28px;
   color: #b7aea4;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+`;
+
+const FooterBar = styled.div`
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -600,8 +607,11 @@ export default function Site() {
       </Wrap>
 
       <Footer>
-        <span>Detroit Media Vault · Bookstore · Detroit, Michigan</span>
-        <a href={FACEBOOK}>Public Facebook page</a>
+        <BlockMembers current="detroit-media-vault" />
+        <FooterBar>
+          <span>Detroit Media Vault · Bookstore · Detroit, Michigan</span>
+          <a href={FACEBOOK}>Public Facebook page</a>
+        </FooterBar>
       </Footer>
     </Page>
   );
